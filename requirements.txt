@@ -1,0 +1,38 @@
+# Core Dependencies
+openai-whisper==20231117
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Audio Processing
+pyaudio==0.2.14
+sounddevice==0.4.6
+numpy>=1.24.0
+scipy>=1.10.0
+
+# VAD
+webrtcvad==2.0.10
+
+# LLM
+ollama>=0.1.0
+requests>=2.31.0
+
+# Hotword Detection (Semana 3 - commented for now)
+# pvporcupine==3.0.0
+
+# Keyboard Listener  
+pynput==1.7.6
+
+# Configuration
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Logging
+structlog>=23.1.0
+colorama>=0.4.6
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Utilities
+aiofiles>=23.2.0

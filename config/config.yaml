@@ -1,0 +1,128 @@
+# Asistente de Voz - Configuración Fase 0
+# Fecha: 2025-02-06
+
+system:
+  name: "Asistente Victor"
+  version: "0.1.0"
+  language: "es"
+  timezone: "Europe/Madrid"
+
+# Audio Configuration
+audio:
+  # Push-to-talk (Semanas 1-2)
+  push_to_talk:
+    enabled: true
+    key: "cmd+space"  # macOS Command+Space
+  
+  # Hotword (Semana 3 - disabled for now)
+  hotword:
+    enabled: false
+    phrase: "oye asistente"
+    sensitivity: 0.5  # 0.0-1.0, higher = more sensitive
+  
+  # Voice Activity Detection
+  vad:
+    enabled: true
+    sample_rate: 16000
+    frame_duration_ms: 30  # 10, 20, or 30
+    aggressiveness: 2  # 0-3, higher = more aggressive filtering
+    
+  # Speech-to-Text (Whisper)
+  stt:
+    model: "small"  # tiny, base, small, medium, large
+    language: "es"
+    device: "cpu"  # or "cuda" if GPU available
+    
+  # Text-to-Speech (macOS say)
+  tts:
+    voice: "Jorge"  # Spanish voice on macOS
+    rate: 180  # words per minute (default: 175)
+    
+  # Interruption System
+  interruption:
+    enabled: true
+    min_speech_duration: 0.3  # seconds before considering it speech
+    vad_check_interval: 0.1  # how often to check for interruptions
+    chunk_size: 1.0  # seconds per TTS chunk
+
+# LLM Configuration
+llm:
+  # Model settings
+  model: "llama3.2:3b"
+  quantization: "Q4_K_M"  # Lighter for 2-3GB RAM
+  base_url: "http://localhost:11434"
+  
+  # Active profile (testing, production, conversational)
+  active_profile: "production"
+  
+  # Testing Profile - Ultra rápido para validación
+  profiles:
+    testing:
+      temperature: 0.1
+      max_tokens: 50
+      top_p: 0.8
+      repeat_penalty: 1.2
+      stop_sequences: ["\n\n"]
+      
+    # Production Profile - Balance calidad/velocidad  
+    production:
+      temperature: 0.3
+      max_tokens: 150
+      top_p: 0.9
+      repeat_penalty: 1.1
+      stop_sequences: ["\n\n", "Usuario:", "User:"]
+      
+    # Conversational Profile - Natural y expresivo
+    conversational:
+      temperature: 0.7
+      max_tokens: 250
+      top_p: 0.95
+      repeat_penalty: 1.0
+      frequency_penalty: 0.3
+      stop_sequences: ["\n\n"]
+
+# Conversation Management
+conversation:
+  # Buffer simple para Fase 0
+  buffer_size: 20  # Últimos N mensajes
+  system_prompt: |
+    Eres un asistente de voz inteligente llamado Asistente Victor.
+    
+    Características importantes:
+    - Respondes de forma concisa y natural en español
+    - Mantienes conversaciones fluidas y contextuales
+    - Si el usuario te interrumpe, continúas desde donde te quedaste
+    - Eres útil, preciso y directo
+    
+    Recuerda: Eres SOLO conversacional en esta fase. No tienes acceso a herramientas externas todavía.
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  console: true
+  file: true
+  file_path: "logs/assistant_{date}.log"
+  
+  # Log format
+  include_timestamps: true
+  include_latency: true
+  include_context: true
+  include_token_count: true
+  
+  # Session logs
+  session_logs: true
+  session_path: "logs/sessions/session_{datetime}.log"
+
+# Performance & Limits
+performance:
+  max_stt_duration: 30  # seconds
+  max_response_tokens: 500  # hard limit
+  timeout_llm: 10  # seconds
+  timeout_stt: 5  # seconds
+
+# Paths
+paths:
+  logs: "logs"
+  sessions: "logs/sessions"
+  temp: "temp"
+  cache: "cache"
